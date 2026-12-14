@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Minimal zero-policy Device Admin used strictly so Android OS disables direct uninstallation
+         when explicitly activated by the user on a personal phone (no Device Owner, root, or ADB). -->
+    <uses-policies />
+</device-admin>

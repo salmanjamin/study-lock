@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Exclude hardware Keystore-encrypted PIN & recovery secrets from cloud backup -->
+        <exclude domain="file" path="datastore/study_lock_settings.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <!-- Keystore keys are bound to device hardware and cannot decrypt on another device -->
+        <exclude domain="file" path="datastore/study_lock_settings.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>

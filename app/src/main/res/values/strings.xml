@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Study Lock</string>
+    <string name="accessibility_service_description">Study Lock uses Accessibility Service only when you explicitly enable it to detect selected distracting apps, enforce scheduled study locks, guard against accidental uninstallation when opted in, and provide best-effort detection of supported Instagram Reels, Facebook Reels, and YouTube Shorts screens. Study Lock never reads passwords, messages, or sends screen data off your device.</string>
+    <string name="uninstall_admin_description">Optional personal-phone Uninstall Lock: prevents accidental one-tap uninstallation of Study Lock during study periods. Uses zero invasive device policies and can be disabled anytime inside Study Lock.</string>
+</resources>

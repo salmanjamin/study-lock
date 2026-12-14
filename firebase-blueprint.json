@@ -1,0 +1,226 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Per-user Study Lock profile, goal settings, and aggregate streak summary. Never stores personal Gemini API keys or passwords.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this profile."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display name of the user (1-100 chars)."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address (max 200 chars)."
+        },
+        "photoUri": {
+          "type": "string",
+          "description": "Optional profile image URL or content reference (max 500 chars)."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Configured daily focus goal in minutes (10-480)."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "bn"],
+          "description": "Preferred UI language code."
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Current consecutive study days meeting the daily goal."
+        },
+        "longestStreak": {
+          "type": "integer",
+          "description": "Longest historical consecutive study streak."
+        },
+        "totalStudyDays": {
+          "type": "integer",
+          "description": "Total distinct days where the daily study goal was met."
+        },
+        "totalFocusMinutes": {
+          "type": "integer",
+          "description": "Total completed focus minutes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "dailyGoalMinutes",
+        "language",
+        "currentStreak",
+        "longestStreak",
+        "totalStudyDays",
+        "totalFocusMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StreakDay": {
+      "title": "StreakDay",
+      "description": "Deduplicated per-day study streak record keyed by local YYYY-MM-DD date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local date string in YYYY-MM-DD format."
+        },
+        "completedMinutes": {
+          "type": "integer",
+          "description": "Total completed focus minutes logged on this local date."
+        },
+        "goalMinutes": {
+          "type": "integer",
+          "description": "Daily goal in minutes active on this date."
+        },
+        "goalMet": {
+          "type": "boolean",
+          "description": "Whether completedMinutes met or exceeded goalMinutes."
+        },
+        "recoveryUsed": {
+          "type": "boolean",
+          "description": "Whether a streak recovery shield covered this date."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "completedMinutes",
+        "goalMinutes",
+        "goalMet",
+        "recoveryUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Unlocked study badge belonging to a single user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "badgeId": {
+          "type": "string",
+          "description": "Canonical badge identifier."
+        },
+        "unlockedAtMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the badge was unlocked."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "badgeId",
+        "unlockedAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RestrictionRule": {
+      "title": "RestrictionRule",
+      "description": "User-scoped custom restriction rule metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable restriction title."
+        },
+        "restrictionType": {
+          "type": "string",
+          "description": "Canonical restriction type enum name."
+        },
+        "targets": {
+          "type": "array",
+          "description": "Bounded list of target apps or domains (max 20)."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether this restriction rule is currently active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "restrictionType",
+        "targets",
+        "enabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and aggregate streak summary isolated strictly to owner."
+    },
+    "/users/{userId}/streakDays/{dateKey}": {
+      "schema": { "$ref": "#/entities/StreakDay" },
+      "description": "Per-user daily study streak history keyed by local YYYY-MM-DD."
+    },
+    "/users/{userId}/achievements/{badgeId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Per-user unlocked achievement badges."
+    },
+    "/users/{userId}/restrictions/{ruleId}": {
+      "schema": { "$ref": "#/entities/RestrictionRule" },
+      "description": "Per-user custom restriction rules synchronized for the authenticated owner."
+    }
+  }
+}

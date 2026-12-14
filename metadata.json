@@ -1,0 +1,6 @@
+{
+  "name": "Study Lock",
+  "description": "Personal digital wellbeing and addiction prevention app with focus timers, schedules, screen-time insights, blocker rule management, and bilingual English/Bengali support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
